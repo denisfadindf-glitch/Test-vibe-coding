@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   Clock,
   Coffee,
@@ -12,6 +13,8 @@ import {
 
 import { BookingForm } from "@/components/booking-form";
 import { Button } from "@/components/ui/button";
+
+import { baristas } from "@/lib/baristas";
 
 const drinks = [
   {
@@ -76,33 +79,6 @@ const galleryImages = [
   {
     image: "/images/interior-4.webp",
     alt: "Уголок с растениями и книгами",
-  },
-];
-
-const baristas = [
-  {
-    name: "Анна Ковалёва",
-    role: "Шеф-бариста",
-    description: "Собирает карты вкусов и знает всё про каждый сорт в меню",
-    image: "/images/barista-1.webp",
-  },
-  {
-    name: "Дмитрий Соколов",
-    role: "Бариста",
-    description: "Мастер эспрессо: каждое утро настраивает помол до идеала",
-    image: "/images/barista-2.webp",
-  },
-  {
-    name: "Мария Лебедева",
-    role: "Кофе-технолог",
-    description: "Отвечает за обжарку и держит вкус стабильным от партии к партии",
-    image: "/images/barista-3.webp",
-  },
-  {
-    name: "Полина Егорова",
-    role: "Бариста",
-    description: "Автор наших фирменных рафов и сезонных напитков",
-    image: "/images/barista-4.webp",
   },
 ];
 
@@ -243,9 +219,10 @@ export default function IndexPage() {
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {baristas.map((barista) => (
-              <article
-                key={barista.name}
-                className="group overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              <Link
+                key={barista.slug}
+                href={barista.path}
+                className="group block overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="relative aspect-[3/4] overflow-hidden">
                   <Image
@@ -264,10 +241,10 @@ export default function IndexPage() {
                     {barista.role}
                   </p>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    {barista.description}
+                    {barista.tagline}
                   </p>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
