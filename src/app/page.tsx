@@ -79,6 +79,33 @@ const galleryImages = [
   },
 ];
 
+const baristas = [
+  {
+    name: "Анна Ковалёва",
+    role: "Шеф-бариста",
+    description: "Собирает карты вкусов и знает всё про каждый сорт в меню",
+    image: "/images/barista-1.webp",
+  },
+  {
+    name: "Дмитрий Соколов",
+    role: "Бариста",
+    description: "Мастер эспрессо: каждое утро настраивает помол до идеала",
+    image: "/images/barista-2.webp",
+  },
+  {
+    name: "Мария Лебедева",
+    role: "Кофе-технолог",
+    description: "Отвечает за обжарку и держит вкус стабильным от партии к партии",
+    image: "/images/barista-3.webp",
+  },
+  {
+    name: "Полина Егорова",
+    role: "Бариста",
+    description: "Автор наших фирменных рафов и сезонных напитков",
+    image: "/images/barista-4.webp",
+  },
+];
+
 export default function IndexPage() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -194,6 +221,53 @@ export default function IndexPage() {
                   {item.description}
                 </p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Baristas */}
+      <section id="baristas" className="py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-12 max-w-2xl space-y-3 text-center mx-auto">
+            <p className="font-medium uppercase tracking-[0.25em] text-[#ea7317]">
+              Команда
+            </p>
+            <h2 className="font-display text-3xl font-bold sm:text-4xl">
+              Наши бариста
+            </h2>
+            <p className="text-muted-foreground">
+              Познакомьтесь с людьми, которые готовят ваш кофе каждое утро
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {baristas.map((barista) => (
+              <article
+                key={barista.name}
+                className="group overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className="relative aspect-[3/4] overflow-hidden">
+                  <Image
+                    src={barista.image}
+                    alt={`${barista.name} — ${barista.role}`}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="space-y-1.5 p-5">
+                  <h3 className="font-display text-lg font-semibold">
+                    {barista.name}
+                  </h3>
+                  <p className="text-sm font-medium text-[#ea7317]">
+                    {barista.role}
+                  </p>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {barista.description}
+                  </p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
