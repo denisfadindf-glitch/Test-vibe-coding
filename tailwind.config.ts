@@ -73,6 +73,7 @@ export default {
       fontFamily: {
         sans: ["var(--font-geist-sans)", ...fontFamily.sans],
         mono: ["var(--font-geist-mono)", ...fontFamily.mono],
+        display: ["Georgia", "Cambria", "Times New Roman", "serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
